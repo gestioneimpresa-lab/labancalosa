@@ -1,0 +1,7 @@
+# Ora Lo Sai Anche Tu
+
+> Corso interattivo in italiano per imprenditori: imparare a leggere il bilancio come lo legge la banca. 7 moduli, 27 lezioni, 35 esercizi. Il tutor è basato su intelligenza artificiale e le sue risposte possono contenere errori.
+
+- Sito: https://www.labancalosa.pro/
+- Autore: Marco Ferretti (pseudonimo)
+- Software collegato: https://landing.controllogestione.ceo/
