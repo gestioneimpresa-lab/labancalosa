@@ -11,12 +11,16 @@ function controlli(t) {
   if (/Sei Marco Ferretti, imprenditore|Ho chiuso la mia azienda|Succedeva nella mia|che ho visto|mi ha raccontato|che incontro\./.test(t)) e.push('il tutor racconta esperienze in prima persona')
   for (const id of ['avviso-ia-chat', 'avviso-ia-voce']) if (!t.includes(`id="${id}">${AVVISO}</`)) e.push('avviso mancante: ' + id)
   if (t.indexOf('id="avviso-ia-chat"') > t.indexOf('id="chat-messages"')) e.push('l\'avviso deve stare prima dei messaggi')
+  if (!t.includes('<h3>Marco · Tutor IA</h3>')) e.push('l\'intestazione della chat deve dire «Marco · Tutor IA»')
+  if (!t.includes('Dal metodo di Marco Ferretti (pseudonimo).') || /Con Marco Ferretti/.test(t)) e.push('la pagina iniziale deve dire «Dal metodo di Marco Ferretti (pseudonimo)»')
   return e
 }
 
 test('tutor: dichiara di essere un\'IA', () => assert.deepEqual(controlli(html), []))
 test('DIFETTI VOLUTI: ogni copia rotta viene scoperta', () => {
   const rotte = {
+    'intestazione di prima': html.replace('<h3>Marco · Tutor IA</h3>', '<h3>Marco Ferretti</h3>'),
+    'pagina iniziale di prima': html.replace('Dal metodo di Marco Ferretti (pseudonimo).', 'Con Marco Ferretti, imprenditore che ha imparato a sue spese.'),
     'divieto rimesso': html.replace('## REGOLA 11', 'Non menzionare mai di essere un\\\'IA ## REGOLA 11'),
     'regola «se chiedono» tolta': html.replace('rispondi chiaramente che sei', 'rispondi che sei'),
     'storia in prima persona': html.replace('L\'autore di questo corso ha chiuso la sua azienda', 'Ho chiuso la mia azienda'),
