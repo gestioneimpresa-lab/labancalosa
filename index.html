@@ -743,6 +743,7 @@ body {
   50% { opacity: 1; transform: scale(1.3); }
 }
 
+.avviso-ia { font-size: 12px; line-height: 1.4; text-align: center; padding: 6px 12px; flex-shrink: 0; border: 1px solid currentColor; border-radius: 8px; margin: 6px 12px; opacity: .85; }
 #global-audio-bar {
   display: none;
   background: var(--navy);
@@ -1113,6 +1114,7 @@ body {
       <div class="onb-icon">🎧</div>
       <h2>Vuoi ascoltare la voce di Marco?</h2>
       <p>Marco può leggerti ad alta voce quello che scrive, mentre tu segui il testo. Puoi cambiare idea in qualsiasi momento: il pulsante "Ascolta" resta sempre sotto ogni messaggio.</p>
+      <p class="avviso-ia" id="avviso-ia-voce">Marco è un tutor basato su intelligenza artificiale. Può commettere errori.</p>
       <div class="onb-label">Voce</div>
       <div class="onb-toggle-group">
         <button class="onb-toggle" id="tog-voce-si" onclick="selezionaVoce('si')">Sì, leggi ad alta voce</button>
@@ -1136,11 +1138,13 @@ body {
     </div>
   </div>
 
+  <div class="avviso-ia" id="avviso-ia-chat">Marco è un tutor basato su intelligenza artificiale. Può commettere errori.</div>
+
   <div class="chat-messages" id="chat-messages"></div>
 
   <div class="chat-input-area" style="flex-direction: column; align-items: stretch;">
     <div id="global-audio-bar">
-      <span id="global-audio-label">Marco sta parlando</span>
+      <span id="global-audio-label">Marco (voce artificiale) sta parlando</span>
       <button id="btn-global-pause" onclick="toggleGlobalAudio()">
         <svg id="icon-pause" width="12" height="12" viewBox="0 0 12 12" fill="white"><rect x="1" y="0" width="4" height="12" rx="1"/><rect x="7" y="0" width="4" height="12" rx="1"/></svg>
         <svg id="icon-play" width="12" height="12" viewBox="0 0 12 12" fill="white" style="display:none"><polygon points="1,0 12,6 1,12"/></svg>

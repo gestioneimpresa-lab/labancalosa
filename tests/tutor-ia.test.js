@@ -9,6 +9,9 @@ function controlli(t) {
   if (!/Sei Marco, un tutor basato su intelligenza artificiale/.test(t)) e.push('manca la presentazione come IA')
   if (!/rispondi chiaramente che sei un\\'intelligenza artificiale/.test(t)) e.push('manca la regola: se chiedono, è un\'IA')
   if (!/Non raccontare mai esperienze come vissute da te/.test(t)) e.push('manca la regola sulle esperienze')
+  const AVVISO = 'Marco è un tutor basato su intelligenza artificiale. Può commettere errori.'
+  for (const id of ['avviso-ia-chat', 'avviso-ia-voce']) if (!t.includes(`id="${id}">${AVVISO}</`)) e.push('avviso mancante: ' + id)
+  if (t.indexOf('id="avviso-ia-chat"') > t.indexOf('id="chat-messages"')) e.push('l\'avviso deve stare prima dei messaggi')
   return e
 }
 
@@ -20,6 +23,8 @@ test('DIFETTI VOLUTI: ogni copia rotta viene scoperta', () => {
     'regola «se chiedono» tolta': html.replace('rispondi chiaramente che sei', 'rispondi che sei'),
     'regola sulle esperienze tolta': html.replace('Non raccontare mai esperienze', 'Racconta esperienze'),
     'frase «ha vissuto il problema» rimessa': html.replace('Non sei un chatbot entusiasta.', 'Non sei un chatbot entusiasta. Sei qualcuno che ha vissuto il problema.'),
+    'avviso in chat tolto': html.replace('id="avviso-ia-chat"', 'id="x"'),
+    'avviso vicino alla voce tolto': html.replace('id="avviso-ia-voce"', 'id="y"'),
   }
   for (const [nome, copia] of Object.entries(rotte)) { assert.notEqual(copia, html, nome); assert.notDeepEqual(controlli(copia), [], nome) }
 })
